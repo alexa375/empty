@@ -1,0 +1,181 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  interpolate-size: allow-keywords;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, 'Noto Sans KR', 'Apple SD Gothic Neo',
+    'Malgun Gothic', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background-color: #f5f5f5;
+  color: #171717;
+}
+
+html.dark body {
+  background-color: #0a0a0a;
+  color: #f5f5f5;
+}
+
+/* Subtle scrollbars that blend with the surface */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(212 212 212) transparent;
+}
+
+html.dark * {
+  scrollbar-color: rgb(64 64 64) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgb(212 212 212); /* neutral-300 */
+  border: 3px solid transparent;
+  background-clip: padding-box;
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgb(163 163 163); /* neutral-400 */
+  background-clip: padding-box;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background-color: rgb(64 64 64); /* neutral-700 */
+  background-clip: padding-box;
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background-color: rgb(82 82 82); /* neutral-600 */
+  background-clip: padding-box;
+}
+
+/* 코멘트 리스트 스크롤바: VS Code 스타일 (slim) */
+.comment-scroll {
+  scrollbar-width: auto !important;
+}
+.comment-scroll::-webkit-scrollbar {
+  -webkit-appearance: none;
+  width: 9px;
+  background: transparent;
+}
+.comment-scroll::-webkit-scrollbar-button,
+.comment-scroll::-webkit-scrollbar-button:single-button,
+.comment-scroll::-webkit-scrollbar-button:double-button,
+.comment-scroll::-webkit-scrollbar-button:start,
+.comment-scroll::-webkit-scrollbar-button:end,
+.comment-scroll::-webkit-scrollbar-button:start:decrement,
+.comment-scroll::-webkit-scrollbar-button:start:increment,
+.comment-scroll::-webkit-scrollbar-button:end:decrement,
+.comment-scroll::-webkit-scrollbar-button:end:increment,
+.comment-scroll::-webkit-scrollbar-button:vertical:start,
+.comment-scroll::-webkit-scrollbar-button:vertical:end,
+.comment-scroll::-webkit-scrollbar-button:vertical:decrement,
+.comment-scroll::-webkit-scrollbar-button:vertical:increment,
+.comment-scroll::-webkit-scrollbar-button:horizontal:start,
+.comment-scroll::-webkit-scrollbar-button:horizontal:end,
+.comment-scroll::-webkit-scrollbar-button:horizontal:decrement,
+.comment-scroll::-webkit-scrollbar-button:horizontal:increment {
+  -webkit-appearance: none !important;
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
+  border: none !important;
+}
+.comment-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.comment-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(100, 100, 100, 0.4);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  border-radius: 5px;
+  transition: background-color 120ms ease-out;
+}
+.comment-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(100, 100, 100, 0.7);
+}
+.comment-scroll::-webkit-scrollbar-thumb:active {
+  background-color: rgba(0, 0, 0, 0.6);
+}
+html.dark .comment-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(121, 121, 121, 0.4);
+}
+html.dark .comment-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(150, 150, 150, 0.7);
+}
+html.dark .comment-scroll::-webkit-scrollbar-thumb:active {
+  background-color: rgba(191, 191, 191, 0.5);
+}
+
+/* SkillFilterPanel — row 1에 새 chip이 등장할 때 width가 0→auto로 늘어나며
+   flex 형제(전체 chip)를 왼쪽으로 밀어냄. interpolate-size: allow-keywords가
+   :root에 있어서 0↔auto 보간이 가능. */
+@keyframes filterChipEmerge {
+  from {
+    width: 0;
+    opacity: 0;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  to {
+    width: auto;
+    opacity: 1;
+    padding-left: 0.625rem;
+    padding-right: 0.625rem;
+  }
+}
+
+@keyframes filterChipExit {
+  from {
+    width: auto;
+    opacity: 1;
+    padding-left: 0.625rem;
+    padding-right: 0.625rem;
+  }
+  to {
+    width: 0;
+    opacity: 0;
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+.filter-chip-emerge {
+  animation: filterChipEmerge 240ms ease-out;
+  overflow: hidden;
+}
+
+.filter-chip-exit {
+  animation: filterChipExit 240ms ease-in forwards;
+  overflow: hidden;
+  pointer-events: none;
+}
